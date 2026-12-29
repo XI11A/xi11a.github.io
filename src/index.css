@@ -80,6 +80,10 @@
     font-family: var(--font-mono);
   }
 
+  pre {
+    max-inline-size: 100%;
+  }
+
   :where(a:any-link, button, input, textarea, select, summary, [tabindex]):focus-visible {
     outline: 2px solid var(--accent-primary);
     outline-offset: 3px;

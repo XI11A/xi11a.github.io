@@ -18,11 +18,11 @@ export function OssInspectorPanel() {
   return (
     <section
       aria-label="Flagship OSS interactive architecture preview"
-      className="surface-card rounded-2xl overflow-hidden shadow-sm"
+      className="surface-card w-full min-w-0 max-w-full rounded-2xl overflow-hidden shadow-sm"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-3">
-        <div className="flex items-center gap-2">
-          <Terminal className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
+        <div className="flex items-center gap-2 min-w-0">
+          <Terminal className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
           <span className="font-mono-code text-xs font-semibold text-[var(--text-primary)]">
             XI11A // OSS WORKBENCH
           </span>
@@ -55,11 +55,11 @@ export function OssInspectorPanel() {
         </div>
       </div>
 
-      <div className="p-4 sm:p-5 space-y-4">
+      <div className="min-w-0 p-4 sm:p-5 space-y-4">
         {activeTab === 'rowguard' && (
-          <div className="space-y-3.5">
+          <div className="min-w-0 space-y-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
+              <div className="min-w-0">
                 <p className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--accent-primary)]">
                   Java 21+ · Apache 2.0 · Read-Only Scanner
                 </p>
@@ -94,9 +94,9 @@ export function OssInspectorPanel() {
               })}
             </div>
 
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-code)] p-3.5 text-slate-100">
+            <div className="min-w-0 max-w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-code)] p-3.5 text-slate-100">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2 font-mono-code text-[11px]">
-                <span className="text-teal-300">
+                <span className="break-all text-teal-300">
                   {selectedRule.id} // {selectedRule.code}
                 </span>
                 <span
@@ -114,7 +114,7 @@ export function OssInspectorPanel() {
                 tabIndex={0}
                 role="region"
                 aria-label={`${selectedRule.id} SQL query`}
-                className="overflow-x-auto rounded-lg bg-black/40 p-2.5 font-mono-code text-xs leading-relaxed text-emerald-300"
+                className="w-full max-w-full overflow-x-auto rounded-lg bg-black/40 p-2.5 font-mono-code text-xs leading-relaxed text-emerald-300"
               >
                 <code>{selectedRule.sql}</code>
               </pre>
@@ -145,9 +145,9 @@ export function OssInspectorPanel() {
         )}
 
         {activeTab === 'sqlinsight' && (
-          <div className="space-y-3.5">
+          <div className="min-w-0 space-y-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
+              <div className="min-w-0">
                 <p className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--accent-primary)]">
                   Spring Boot Starter · MIT · /sql-insight
                 </p>
@@ -183,13 +183,13 @@ export function OssInspectorPanel() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-code)] p-3.5 text-slate-100">
+            <div className="min-w-0 max-w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-code)] p-3.5 text-slate-100">
               {sqlMode === 'nplus1' ? (
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between font-mono-code text-[11px]">
+                <div className="min-w-0 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono-code text-[11px]">
                     <span className="inline-flex items-center gap-1.5 text-amber-300">
-                      <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-                      N+1 DETECTED · 142ms · @SlowQueryAlert(thresholdMs = 50)
+                      <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>N+1 DETECTED · 142ms · @SlowQueryAlert(thresholdMs = 50)</span>
                     </span>
                     <span className="text-slate-400">6 queries</span>
                   </div>
@@ -197,7 +197,7 @@ export function OssInspectorPanel() {
                     tabIndex={0}
                     role="region"
                     aria-label="N+1 SQL trace example"
-                    className="overflow-x-auto rounded-lg bg-black/40 p-2.5 font-mono-code text-xs leading-relaxed text-amber-200"
+                    className="w-full max-w-full overflow-x-auto rounded-lg bg-black/40 p-2.5 font-mono-code text-xs leading-relaxed text-amber-200"
                   >
                     <code>{`SELECT * FROM batches WHERE academy_id = ? [MASKED ***] (8ms)
 SELECT * FROM players WHERE batch_id = 101 (26ms)
@@ -210,11 +210,11 @@ SELECT * FROM players WHERE batch_id = 103 (28ms)
                   </p>
                 </div>
               ) : (
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between font-mono-code text-[11px]">
+                <div className="min-w-0 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono-code text-[11px]">
                     <span className="inline-flex items-center gap-1.5 text-emerald-300">
-                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      11ms · CLEAN · @QueryLabel(&quot;batch-join&quot;)
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>11ms · CLEAN · @QueryLabel(&quot;batch-join&quot;)</span>
                     </span>
                     <span className="text-slate-400">1 query</span>
                   </div>
@@ -222,7 +222,7 @@ SELECT * FROM players WHERE batch_id = 103 (28ms)
                     tabIndex={0}
                     role="region"
                     aria-label="Optimized SQL trace example"
-                    className="overflow-x-auto rounded-lg bg-black/40 p-2.5 font-mono-code text-xs leading-relaxed text-emerald-300"
+                    className="w-full max-w-full overflow-x-auto rounded-lg bg-black/40 p-2.5 font-mono-code text-xs leading-relaxed text-emerald-300"
                   >
                     <code>{`SELECT b.*, p.name
 FROM batches b
@@ -258,8 +258,8 @@ WHERE b.academy_id = ? [MASKED ***] (11ms)`}</code>
         )}
 
         {activeTab === 'nistv' && (
-          <div className="space-y-3.5">
-            <div>
+          <div className="min-w-0 space-y-3.5">
+            <div className="min-w-0">
               <p className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--accent-primary)]">
                 Kotlin 2.0 · Jetpack Compose · Media3 · Android TV
               </p>
@@ -289,7 +289,7 @@ WHERE b.academy_id = ? [MASKED ***] (11ms)`}</code>
               })}
             </div>
 
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-code)] p-4 text-slate-100 space-y-2">
+            <div className="min-w-0 max-w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-code)] p-4 text-slate-100 space-y-2">
               <div className="font-mono-code text-[11px] text-teal-300">
                 SUBSYSTEM // {selectedSubsystem.label.toUpperCase()}
               </div>

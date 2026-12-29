@@ -39,10 +39,10 @@ export function HomePage() {
       {/* Hero Section */}
       <section className="mx-auto max-w-6xl px-4 pt-10 pb-14 sm:px-6 lg:pt-14">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono-code text-xs text-[var(--text-secondary)]">
-              <Globe className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
-              <span>{PROFILE.availability}</span>
+          <div className="min-w-0 lg:col-span-6 space-y-6">
+            <div className="inline-flex max-w-full items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono-code text-xs text-[var(--text-secondary)]">
+              <Globe className="h-3.5 w-3.5 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
+              <span className="min-w-0">{PROFILE.availability}</span>
             </div>
 
             <div className="space-y-4">
@@ -81,7 +81,7 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <OssInspectorPanel />
           </div>
         </div>

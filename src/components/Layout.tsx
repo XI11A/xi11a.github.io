@@ -46,7 +46,7 @@ export function Layout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="min-h-dvh flex flex-col overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <SeoHead pathname={pathname} />
       <a href="#main-content" className="skip-link">
         Skip to main content

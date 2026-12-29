@@ -143,7 +143,7 @@ export function ProjectDetailPage() {
             tabIndex={0}
             role="region"
             aria-label={`${project.name} installation snippet`}
-            className="overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-code)] p-4 font-mono-code text-xs leading-relaxed text-emerald-300"
+            className="w-full max-w-full overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-code)] p-4 font-mono-code text-xs leading-relaxed text-emerald-300"
           >
             <code>{project.installSnippet}</code>
           </pre>
@@ -152,13 +152,13 @@ export function ProjectDetailPage() {
 
       {/* Challenge & Approach */}
       <section className="grid gap-6 md:grid-cols-2">
-        <div className="surface-card rounded-2xl p-6 space-y-3">
+        <div className="surface-card min-w-0 rounded-2xl p-6 space-y-3">
           <h2 className="font-mono-code text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
             01 / The Challenge
           </h2>
           <p className="text-sm leading-relaxed text-[var(--text-secondary)]">{project.challenge}</p>
         </div>
-        <div className="surface-card rounded-2xl p-6 space-y-3">
+        <div className="surface-card min-w-0 rounded-2xl p-6 space-y-3">
           <h2 className="font-mono-code text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
             02 / Architectural Approach
           </h2>
@@ -168,9 +168,9 @@ export function ProjectDetailPage() {
 
       {/* Interactive Inspectors for Flagship OSS */}
       {project.slug === 'sql-insight' && (
-        <section className="surface-card rounded-2xl p-6 space-y-4">
+        <section className="surface-card min-w-0 rounded-2xl p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
+            <div className="min-w-0">
               <p className="font-mono-code text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
                 Interactive Trace Preview
               </p>
@@ -206,14 +206,14 @@ export function ProjectDetailPage() {
             </div>
           </div>
 
-          <div className="rounded-xl bg-[var(--bg-code)] p-4 text-slate-100">
+          <div className="min-w-0 max-w-full rounded-xl bg-[var(--bg-code)] p-4 text-slate-100">
             {sqlMode === 'nplus1' ? (
-              <div className="space-y-2">
+              <div className="min-w-0 space-y-2">
                 <div className="flex items-center gap-2 font-mono-code text-xs text-amber-300">
-                  <ShieldAlert className="h-4 w-4" aria-hidden="true" />
+                  <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>N+1 Regression Flagged · @SlowQueryAlert(thresholdMs = 50) · 142ms total</span>
                 </div>
-                <pre tabIndex={0} className="overflow-x-auto font-mono-code text-xs text-amber-200 leading-relaxed">
+                <pre tabIndex={0} className="w-full max-w-full overflow-x-auto font-mono-code text-xs text-amber-200 leading-relaxed">
                   <code>{`SELECT * FROM batches WHERE academy_id = ? [MASKED ***] (8ms)
 SELECT * FROM players WHERE batch_id = 101 (26ms)
 SELECT * FROM players WHERE batch_id = 102 (27ms)
@@ -222,12 +222,12 @@ SELECT * FROM players WHERE batch_id = 103 (28ms)
                 </pre>
               </div>
             ) : (
-              <div className="space-y-2">
+              <div className="min-w-0 space-y-2">
                 <div className="flex items-center gap-2 font-mono-code text-xs text-emerald-300">
-                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>11ms · CLEAN · @QueryLabel(&quot;batch-join&quot;) · Single Fetch Join</span>
                 </div>
-                <pre tabIndex={0} className="overflow-x-auto font-mono-code text-xs text-emerald-300 leading-relaxed">
+                <pre tabIndex={0} className="w-full max-w-full overflow-x-auto font-mono-code text-xs text-emerald-300 leading-relaxed">
                   <code>{`SELECT b.*, p.name FROM batches b JOIN players p ON p.batch_id = b.id WHERE b.academy_id = ? [MASKED ***] (11ms)`}</code>
                 </pre>
               </div>
@@ -237,9 +237,9 @@ SELECT * FROM players WHERE batch_id = 103 (28ms)
       )}
 
       {project.slug === 'rowguard-jpa' && (
-        <section className="surface-card rounded-2xl p-6 space-y-5">
+        <section className="surface-card min-w-0 rounded-2xl p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
+            <div className="min-w-0">
               <p className="font-mono-code text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
                 Interactive Rule &amp; SqlGuard Inspector
               </p>
@@ -270,13 +270,13 @@ SELECT * FROM players WHERE batch_id = 103 (28ms)
             ))}
           </div>
 
-          <div className="rounded-xl bg-[var(--bg-code)] p-4 text-slate-100 space-y-2">
-            <div className="flex items-center justify-between font-mono-code text-xs">
-              <span className="text-teal-300">{activeRule.id} // {activeRule.code}</span>
+          <div className="min-w-0 max-w-full rounded-xl bg-[var(--bg-code)] p-4 text-slate-100 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono-code text-xs">
+              <span className="break-all text-teal-300">{activeRule.id} // {activeRule.code}</span>
               <span className="text-amber-300">{activeRule.severity}</span>
             </div>
             <p className="text-xs text-slate-300">{activeRule.summary}</p>
-            <pre tabIndex={0} className="overflow-x-auto rounded-lg bg-black/40 p-3 font-mono-code text-xs text-emerald-300">
+            <pre tabIndex={0} className="w-full max-w-full overflow-x-auto rounded-lg bg-black/40 p-3 font-mono-code text-xs text-emerald-300">
               <code>{activeRule.sql}</code>
             </pre>
             <p className="font-mono-code text-[11px] text-slate-400">{activeRule.footer}</p>
