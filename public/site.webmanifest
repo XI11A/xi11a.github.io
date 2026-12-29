@@ -1,0 +1,15 @@
+{
+  "name": "Nivash Chandran (XI11A) — Open Source & Engineering Hub",
+  "short_name": "XI11A",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c0e12",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="XI11A Nivash Chandran mark">
+  <style>
+    .bg { fill: #0f766e; }
+    .fg { fill: #f8fafc; }
+    .accent { fill: #99f6e4; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #13161c; }
+      .fg { fill: #f1f5f9; }
+      .accent { fill: #2dd4bf; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="16" />
+  <rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+  <path class="fg" d="M17 44V20h5.2l10.6 15.1V20h4.9v24h-5.1L21.9 28.8V44H17Z" />
+  <path class="accent" d="M43 20h4.5v24H43V20Z" />
+</svg>

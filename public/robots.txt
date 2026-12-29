@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xi11a.github.io/sitemap.xml
